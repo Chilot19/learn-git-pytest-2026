@@ -1,60 +1,39 @@
-# Exercise 2: String Utilities
+
 
 
 def reverse_string(s: str) -> str:
-    """
-    Return the input string in reverse order.
-
-    Args:
-        s: Input string
-
-    Returns:
-        The reversed string
-    """
-    # TODO: Implement this function
-    pass
-
+    n=len(s)
+    S=""
+    for i in range(n-1,-1,-1):
+        S+=s[i]
+    return S    
+        
 
 def count_vowels(s: str) -> int:
-    """
-    Return the number of vowels (a, e, i, o, u) in the input string.
-    Case-insensitive: both uppercase and lowercase vowels should be counted.
-
-    Args:
-        s: Input string
-
-    Returns:
-        The number of vowels in the string
-    """
-    # TODO: Implement this function
-    pass
-
+    L=["a","e","o","u","i"]
+    c=0
+    for e in s:
+        if e in L: c+=1
+    return c    
 
 def is_palindrome(s: str) -> bool:
-    """
-    Check if the input string is a palindrome.
-    A palindrome reads the same backward as forward.
-    Spaces and case should be ignored.
+    n = len(s)
 
-    Args:
-        s: Input string
+    for i in range(n // 2):
+        if s[i] != s[n - 1 - i]:
+            return False
 
-    Returns:
-        True if the string is a palindrome, False otherwise
-    """
-    # TODO: Implement this function
-    pass
+    return True
 
 
 def capitalize_words(s: str) -> str:
-    """
-    Capitalize the first letter of each word in the input string.
+    words = s.split()
+    result = []
 
-    Args:
-        s: Input string
+    for word in words:
+        result.append(word.capitalize())
 
-    Returns:
-        The input string with the first letter of each word capitalized
-    """
-    # TODO: Implement this function
-    pass
+    return " ".join(result)
+print(reverse_string("art"))
+print(count_vowels("yassine"))
+print(capitalize_words(' hello yassine'))
